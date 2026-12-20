@@ -82,6 +82,10 @@ its entry too. The tool warns about every heading it cannot find a number for.
   letter-spacing breaks the joins.
 - **Every section starts a sheet**, as every subject in the guide has its own page.
   Short sections leave white space, as the guide's pages do.
+- **A section clips its overflow** (`overflow:clip`, 40pt bleed). Without it Chrome
+  appends an empty sheet after the last page of a Persian document whose last section
+  fits one sheet, because the absolutely positioned ghost numeral sits near the foot
+  (20 December 2026).
 - **The fonts are the guide's own files**, extracted from its source
   (`~/mabrandguide/2026-08-10-brand-guide.html`), and inlined rather than linked: a
   linked font can lose the race against Chrome's print, and the page then falls back

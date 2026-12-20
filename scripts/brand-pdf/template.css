@@ -65,7 +65,12 @@ body{
 /* At least one full sheet, so the ghost numeral always lands where the
    guide puts it: 66pt above the foot, in the far corner. A longer section
    runs on to the next sheet, keeping its paper and its footer. */
-.section{ position:relative; min-height:721pt }
+/* overflow:clip with a 40pt bleed: without it Chrome appends an empty sheet
+   after the last page of a Persian document whose last section fits one
+   sheet, because the absolutely positioned ghost numeral (top:520pt in
+   Persian) sits near the foot. clip, not hidden, so the 17pt hang of the
+   numeral past the edge survives; the bleed is larger than that hang. */
+.section{ position:relative; min-height:721pt; overflow:clip; overflow-clip-margin:40pt }
 
 .phead{ display:flex; align-items:flex-end; min-height:32pt }
 .idx{
